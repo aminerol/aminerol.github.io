@@ -1036,7 +1036,7 @@
   }
   function tldrHTML(list) {
     if (!list || !list.length) return '';
-    return '<div class="sh-tldr"><p class="sh-label">In short</p><ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    return '<div class="sh-tldr"><p class="sh-label">In short</p><ul>' + list.map(function (x) { var m = /^([^:]{3,42}): (.+)$/.exec(x); return '<li>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + esc(m[2]) : esc(x)) + '</li>'; }).join('') + '</ul></div>';
   }
   function num(i) { return (i < 9 ? '0' : '') + (i + 1); }
   function tocHTML(names) {
@@ -1137,7 +1137,7 @@
       sheet.classList.remove('is-open'); sheet.setAttribute('aria-hidden', 'true'); lockBody(false);
       panel.style.transform = ''; panel.style.transition = ''; panel.style.clipPath = '';
       content.innerHTML = ''; animating = false;
-      document.title = 'Amine Bouhlali · Senior Software Engineer';
+      document.title = 'Amine Bouhlali · Senior Mobile Engineer';
       if (opener && opener.focus) opener.focus({ preventScroll: true });
     };
     if (!opts.fromPop && pushed) { pushed = false; history.back(); }

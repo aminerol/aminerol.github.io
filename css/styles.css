@@ -595,6 +595,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .sh-tldr { margin-top: 28px; padding: 20px 22px 22px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--stroke); }
 .sh-tldr ul { display: grid; gap: 10px; }
 .sh-tldr li { position: relative; padding-left: 22px; font-size: 15.5px; line-height: 1.5; color: var(--text); }
+.sh-tldr li b { font-weight: 600; }
 .sh-tldr li::before { content: ''; position: absolute; left: 2px; top: .58em; width: 8px; height: 8px; border-radius: 50%; background: var(--sh-accent, var(--accent-2)); }
 .sh-chapter { margin-top: 56px; scroll-margin-top: 24px; }
 .sh-chapter--flat { margin-top: 20px; }

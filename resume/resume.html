@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Amine Bouhlali · Senior Software Engineer</title>
+<title>Amine Bouhlali · Senior Mobile Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 10mm 13mm 9mm; }
+  @page { size: A4; margin: 9mm 13mm 8mm; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; font-family: 'Inter', Arial, Helvetica, sans-serif; font-size: 9.4pt; line-height: 1.36; color: #17171f; }
+  body { margin: 0; font-family: 'Inter', Arial, Helvetica, sans-serif; font-size: 9.2pt; line-height: 1.33; color: #17171f; }
   a { color: #3f33c9; text-decoration: underline; text-decoration-thickness: .6pt; text-underline-offset: 1.6pt; font-weight: 600; }
   header { padding-bottom: 8px; border-bottom: 1.2pt solid #17171f; }
   h1 { margin: 0; font-size: 21pt; line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
   .title { margin-top: 3px; font-size: 11pt; font-weight: 600; color: #3f33c9; }
   .contact { margin-top: 5px; font-size: 9.6pt; color: #33333d; }
   .contact span + span::before { content: "·"; margin: 0 7px; color: #9a9aa6; }
-  .summary { margin: 8px 0 0; font-size: 9.6pt; color: #26262f; }
-  h2 { margin: 10px 0 5px; padding-bottom: 2px; font-size: 9.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #17171f; border-bottom: .6pt solid #d6d5df; }
+  .summary { margin: 7px 0 0; font-size: 9.4pt; color: #26262f; }
+  h2 { margin: 9px 0 4px; padding-bottom: 2px; font-size: 9.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #17171f; border-bottom: .6pt solid #d6d5df; }
   .item { margin-bottom: 6px; }
   .item:last-child { margin-bottom: 0; }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -27,20 +27,21 @@
   .head .when { flex: none; font-size: 9pt; color: #4a4a56; }
   .ctx { margin: 1px 0 3px; font-size: 9.1pt; color: #45454f; }
   ul { margin: 0; padding-left: 14px; }
-  li { margin: 0 0 2px; }
+  li { margin: 0 0 1.5px; }
   .stack { margin-top: 2px; font-size: 8.7pt; color: #5a5a66; }
-  .proj p { margin: 1px 0 0; }
+  .proj p { margin: 0 0 3px; }
   .skills { margin: 0; }
   .skills p { margin: 0 0 2px; }
   .skills b { font-weight: 700; }
   .edu { margin: 0; }
+  li b { font-weight: 600; }
   .edu .dot { margin: 0 7px; color: #9a9aa6; }
 </style>
 </head>
 <body>
   <header>
     <h1>Amine Bouhlali</h1>
-    <div class="title">Senior Software Engineer · Mobile, Web and Desktop</div>
+    <div class="title">Senior Mobile Engineer · React Native, iOS and Android</div>
     <div class="contact">
       <span><a href="mailto:atlasbytezz@gmail.com">atlasbytezz@gmail.com</a></span>
       <span><a href="https://aminerol.github.io/?utm_source=resume">aminerol.github.io</a></span>
@@ -48,23 +49,26 @@
     </div>
   </header>
 
-  <p class="summary">Senior software engineer with ten years shipping products on mobile, web and desktop, from a 4.7-star social app to VPN clients for Windows, iOS and Android. I care about how a product feels, and about shipping fast without breaking what people already use.</p>
+  <p class="summary">Senior mobile engineer with ten years of shipping iOS and Android apps, six in React Native. I take products from architecture to the App Store, work as deep in the platform as a problem needs, and build with AI agents every day to ship faster without lowering the bar.</p>
 
   <h2>Experience</h2>
 
   <section class="item">
     <div class="head">
-      <h3><span class="org">Sircles</span><span class="sep">|</span>React Native Engineer <a href="https://apps.apple.com/us/app/sircles/id1213538655">App Store</a></h3>
+      <h3><span class="org">Sircles</span><span class="sep">|</span>Senior React Native Engineer <a href="https://apps.apple.com/us/app/sircles/id1213538655">App Store</a> <a href="https://aminerol.github.io/?utm_source=resume#xp/sircles">Case study</a></h3>
       <span class="when">Feb 2022 to Jun 2026</span>
     </div>
-    <p class="ctx">Location-based social app built around close friends. Rated 4.7 on the App Store.</p>
+    <p class="ctx">Location-based social app for close friends, rated 4.7 on the App Store. Authored 380+ merged pull requests.</p>
     <ul>
-      <li>Gave the app its own repository and automated iOS and Android builds, then upgraded React Native to the New Architecture in stages without pausing releases.</li>
-      <li>Built the topic-based group chat, with instant messages that sync over GraphQL subscriptions.</li>
-      <li>Built gesture-driven screens and one deep-linking layer that takes new users straight to what a friend shared.</li>
-      <li>Wrote the native modules that keep notifications and badges accurate, and set up over-the-air updates that skip app store review.</li>
+      <li><b>Maps and location:</b> built Mapbox experiences end to end, from a live friends map to place discovery with clustered custom pins and zoom-aware search, and tuned location for speed and store privacy rules.</li>
+      <li><b>Framework upgrades:</b> led React Native 0.74 to 0.79 and Expo 51 to 53 onto the New Architecture in shippable stages, with a rollback path that kept releases going.</li>
+      <li><b>Real-time systems:</b> built messaging on GraphQL subscriptions with optimistic updates, reactions and typing presence, and kept lists stable under live data.</li>
+      <li><b>Native modules:</b> wrote Swift and Kotlin modules and iOS app extensions where JavaScript can’t reach, from notification handling and badge sync to shared app storage.</li>
+      <li><b>Performance:</b> profiled and fixed re-renders, jank and flicker in chat, feeds and maps, and on older phones.</li>
+      <li><b>Deep linking and growth:</b> universal, app and deferred links across 10+ content types, plus badges, streaks, leaderboards and social sharing.</li>
+      <li><b>State and releases:</b> moved global state from Recoil to Jotai with persistence; set up CI builds and OTA updates.</li>
     </ul>
-    <p class="stack">React Native, Expo, TypeScript, GraphQL, Reanimated, Jotai, Swift, Kotlin, Sentry</p>
+    <p class="stack">React Native, Expo, EAS, TypeScript, GraphQL, Mapbox, Reanimated, FlashList, Jotai, Firebase, Swift, Kotlin, Sentry</p>
   </section>
 
   <section class="item">
@@ -72,13 +76,14 @@
       <h3><span class="org">Gemography</span><span class="sep">|</span>Lead React Native Engineer <a href="https://apps.apple.com/us/app/pop-by-gemo/id1547411689">POP by Gemo</a> <a href="https://apps.apple.com/us/app/pop-manager/id1495368124">POP Manager</a></h3>
       <span class="when">Nov 2019 to Dec 2021</span>
     </div>
-    <p class="ctx">People-ops platform shipped as two apps, for employees and for managers handling their team's leave.</p>
+    <p class="ctx">People-ops platform shipped as two apps, for employees and for managers handling their team’s leave.</p>
     <ul>
-      <li>Led React Native on both apps from one shared codebase and a design system I built, with automated releases.</li>
-      <li>Built an iOS notification extension so managers approve or decline leave right from the lock screen.</li>
-      <li>Moved server data from Redux to React Query, ending stale-screen bugs, and made leave data work offline.</li>
+      <li><b>Multi-app architecture:</b> one codebase and a themed design system behind two App Store and Google Play apps.</li>
+      <li><b>Server state and offline-first:</b> replaced hand-rolled Redux fetching with React Query caching and offline data.</li>
+      <li><b>iOS app extensions:</b> interactive notifications that act from the lock screen, used for one-tap leave approvals.</li>
+      <li><b>Release engineering:</b> Fastlane pipelines for both apps with isolated staging and production environments.</li>
     </ul>
-    <p class="stack">React Native, TypeScript, React Query, Restyle, Fastlane, Sentry</p>
+    <p class="stack">React Native, TypeScript, React Query, Redux, Restyle, Fastlane, Sentry, native modules</p>
   </section>
 
   <section class="item">
@@ -86,58 +91,28 @@
       <h3><span class="org">VPN.Express</span><span class="sep">|</span>Software Engineer, Platform Lead <a href="https://aminerol.github.io/?utm_source=resume#project/vpn">Case study</a></h3>
       <span class="when">Jul 2016 to Aug 2019</span>
     </div>
-    <p class="ctx">Encrypted, no-logs VPN with apps for Windows, iOS and Android.</p>
     <ul>
-      <li>Owned the Windows, iOS and Android apps, including the VPN protocol on iOS before mature libraries existed.</li>
-      <li>Owned automatic reconnection as phones switched between Wi-Fi and mobile data.</li>
+      <li><b>Native on three platforms:</b> Windows (C#, WPF), iOS (Swift, NetworkExtension) and Android (Java) VPN clients.</li>
+      <li><b>Low-level networking:</b> OpenVPN on iOS before mature libraries, background services and auto-reconnect.</li>
     </ul>
-    <p class="stack">C#, WPF, WCF, Swift, Java, OpenVPN</p>
   </section>
 
   <h2>Projects</h2>
-
-  <section class="item proj">
-    <div class="head">
-      <h3>OpenChair <a href="https://aminerol.github.io/?utm_source=resume#project/openchair">Case study</a></h3>
-      <span class="when">Mobile · 2026</span>
-    </div>
-    <p>On-demand barber marketplace. Designed and built the customer and barber apps plus the backend, with real-time matching and end-to-end tests that run both apps on two phones at once. React Native, Expo, Supabase.</p>
-  </section>
-
-  <section class="item proj">
-    <div class="head">
-      <h3>Gymo <a href="https://github.com/aminerol/gymo">github.com/aminerol/gymo</a></h3>
-      <span class="when">Mobile · Open source</span>
-    </div>
-    <p>Two apps for gym members and owners from one codebase, with a crowd forecast built from workout plans and Arabic right-to-left layouts. Published <a href="https://github.com/aminerol/react-query-firestore">react-query-firestore</a> (103 stars). React Native, Firebase.</p>
-  </section>
-
-  <section class="item proj">
-    <div class="head">
-      <h3>RAP Veto <a href="https://veto-rap.vercel.app/">veto-rap.vercel.app</a></h3>
-      <span class="when">Web · Live</span>
-    </div>
-    <p>Fan-voted Moroccan rap chart: vote first and sign in later, paid votes that are retried instead of lost, and share cards that turn every vote into an invite. Next.js, Redis.</p>
-  </section>
-
-  <section class="item proj">
-    <div class="head">
-      <h3>ResumeByJob <a href="https://www.resumebyjob.com/">resumebyjob.com</a></h3>
-      <span class="when">Web · Live</span>
-    </div>
-    <p>Tailors a resume to a job posting without letting the AI invent experience. No account, and everything stays in the browser. Next.js, LLMs.</p>
-  </section>
+  <div class="proj">
+    <p><b>OpenChair</b> <a href="https://aminerol.github.io/?utm_source=resume#project/openchair">Case study</a> · On-demand barber marketplace, two apps and a backend, built end to end with AI agents: a lead agent splitting work across branches, custom skills, CI guardrails against design drift, and agent-run tests on two phones at once. React Native, Expo, Supabase, Maestro.</p>
+    <p><b>RAP Veto</b> <a href="https://veto-rap.vercel.app/">Live</a> · Fan-voted Moroccan rap chart with phone sign-in, paid votes that retry instead of vanish, and share cards. Built end to end with AI agents working from product and design docs I wrote. Next.js, Redis.</p>
+    <p><b>Gymo</b> <a href="https://github.com/aminerol/gymo">GitHub</a> · Member and owner gym apps with a crowd forecast and Arabic right-to-left layouts. Published <a href="https://github.com/aminerol/react-query-firestore">react-query-firestore</a> (103 stars). React Native, Firebase.</p>
+  </div>
 
   <h2>Skills</h2>
   <div class="skills">
-    <p><b>Mobile:</b> React Native, Expo, New Architecture, Reanimated, Gesture Handler, Swift, Kotlin, Java</p>
-    <p><b>Web and desktop:</b> TypeScript, React, Next.js, Electron, Node.js, Tailwind, C#, WPF</p>
-    <p><b>Data:</b> GraphQL, React Query, Jotai, Firebase, Supabase, Redis</p>
-    <p><b>Shipping and quality:</b> Fastlane, EAS, over-the-air updates, Sentry, Maestro, performance profiling</p>
-    <p><b>Languages:</b> English (fluent), French (intermediate)</p>
+    <p><b>Mobile:</b> React Native, New Architecture, Expo, Reanimated, FlashList, Swift, Kotlin, native modules, push, deep links</p>
+    <p><b>Maps and data:</b> Mapbox, location services, TypeScript, GraphQL, React Query, Jotai, Firebase, Supabase, Next.js</p>
+    <p><b>Shipping:</b> App Store and Google Play, EAS Build and Update, Fastlane, GitHub Actions, Sentry, Maestro, Jest</p>
+    <p><b>AI-native engineering:</b> Claude Code, Codex, Cursor, custom agent skills, multi-agent worktrees, CI guardrails, agent-run tests</p>
   </div>
 
   <h2>Education</h2>
-  <p class="edu"><b>Technician Diploma, Software Engineering</b>, OFPPT, 2015<span class="dot">·</span><b>Bachelor in Computer Science</b>, The City College of Rabat, 2012</p>
+  <p class="edu"><b>Technician Diploma, Software Engineering</b>, OFPPT, 2015<span class="dot">·</span><b>Bachelor in Computer Science</b>, The City College of Rabat, 2012<span class="dot">·</span>English (fluent), French</p>
 </body>
 </html>

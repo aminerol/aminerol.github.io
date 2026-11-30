@@ -133,23 +133,23 @@ window.PORTFOLIO = {
     sircles: {
       kind: "Case study",
       title: "Sircles",
-      role: "React Native Engineer",
+      role: "Senior React Native Engineer",
       period: "Feb 2022 to Jun 2026",
       icon: "assets/img/sircles/icon.jpg",
       accent: "#33b6ff",
       accent2: "#ff5b8a",
       tagline:
-        "A location-based social app built around your closest friends, with real-time chat, check-ins and badges.",
+        "A location-based social app built around your closest friends, with a map of places they trust, real-time chat, check-ins and badges.",
       intro:
-        "Sircles is a social app built around your closest friends: check-ins, recommendations from people you trust, badges, streaks and real-time chat. It’s rated 4.7★ on the App Store. I spent over four years on the mobile app, and much of my work was keeping a growing app shipping through big upgrades without users feeling them.",
+        "Sircles is a location-based social app built around your closest friends: places they trust, check-ins, real-time chat, badges and streaks. It’s rated 4.7★ on the App Store. In four years as a senior React Native engineer I built its maps, chat and native modules, and kept a growing app shipping through big upgrades without users feeling them.",
       tldr: [
-        "Gave the app its own home and an automated release pipeline, then brought React Native up to date without pausing releases.",
-        "Built the topic-based group chat, the gesture-driven screens and the links that open the right place.",
-        "Wrote the native code that makes notifications open the right screen and keeps badge counts honest.",
-        "Made it possible to ship fixes without waiting on app store review.",
+        "Maps and location: built the live friends map and place discovery, and made location fast and privacy-friendly.",
+        "Real-time chat: topic-based group chat that feels instant and stays put while you read.",
+        "Native modules: Swift and Kotlin code so notifications, badges and shared links land in the right place.",
+        "Release engineering: moved to the New Architecture without pausing releases, and shipped fixes without waiting on app review.",
       ],
       facts: [
-        ["Role", "React Native Engineer"],
+        ["Role", "Senior React Native Engineer"],
         ["When", "Feb 2022 to Jun 2026"],
         ["Platforms", "iOS · Android"],
         ["App Store", "4.7★"],
@@ -174,32 +174,22 @@ window.PORTFOLIO = {
       ],
       groups: [
         {
-          name: "Keeping releases moving",
+          name: "Maps and location",
           items: [
             [
-              "Gave the app its own repository",
-              "The mobile app shared a repository with the backend, but the two shared no code. Every upgrade touched both, files were scattered, and the tooling slowed everyone down. Keeping them together cost us time and bought us nothing.\n\nI made that case to the team and led the split. I used the move to clean house: within days, the app ran on standard building blocks instead of our home-made versions, and iOS and Android builds ran automatically.",
-              "The team was shipping again within days, and releases got faster and less risky from then on.",
+              "Built the maps: your friends, and the places they trust",
+              "Sircles is about the people close to you, so the map had to be too. I built a live map of your friends, and a discovery map where every place shows up as a pin with the face of the friend who recommended it, ringed in its category’s color. Pins gather into clusters as you zoom out, so a busy city never turns into a wall of faces. You can browse by category, switch between what the community, your friends or you recommend, and tapping a pin brings up that place’s card.\n\nI wanted the map to feel like it was paying attention. It frames every result on screen while leaving room for the drawer, and when you pan somewhere new, “search this area” looks wider when you’re zoomed out and closer when you’re zoomed in.",
+              "Finding a good place nearby starts with the people you already trust.",
             ],
             [
-              "Upgraded React Native without freezing releases",
-              "Big framework upgrades are where apps stall: feature work stops until the upgrade lands. I didn’t want that, so I broke the work into steps that could each ship on their own, and saved the riskiest change, React Native’s New Architecture, for last.\n\nWhen that step went out, a few things broke, like pasting text into the chat. Rather than patch it under pressure, I switched the new architecture off, fixed the problems properly, and turned it back on once it was solid.",
-              "Users kept getting updates the whole way through, and the app can now use the latest libraries.",
-            ],
-            [
-              "Fixed a stuck home screen at the root",
-              "The home screen sometimes got stuck, and the cause was the library holding the app’s state. It had been abandoned, so no fix was coming. Rather than patch around it, I moved the app to an actively supported alternative, including the data it keeps between launches.",
-              "The home screen stopped getting stuck, and nobody lost what they had saved.",
-            ],
-            [
-              "Shipped fixes without waiting on app review",
-              "App store review can hold back even a one-line fix. I set up a way to send updates straight to the installed app, run from a simple form: which environment, which app version, which platform.",
-              "Fixes reach testers and users as soon as they’re ready, not when the review queue clears.",
+              "Made location fast and respectful",
+              "The map and the discovery feed felt sluggish, and the cause was the app waiting on a precise GPS fix it didn’t need, and tracking position the whole time the map was open. I switched to a quick, rough position, which is plenty for finding places nearby, and stopped the constant tracking.\n\nI also reworked how the app asks for location. It asks for “while using the app” first, only asks for more later, skips the question when it isn’t needed, and stops reporting location until onboarding is done. Place profiles show a lightweight map snapshot with one-tap directions instead of a full live map.",
+              "The map opens fast, the feed stopped stuttering, and people stay in control of their location.",
             ],
           ],
         },
         {
-          name: "Features people use every day",
+          name: "Real-time and state",
           items: [
             [
               "Built group chat that splits by topic",
@@ -207,9 +197,24 @@ window.PORTFOLIO = {
               "Conversations stay organized, and the chat never feels like it’s waiting on the network.",
             ],
             [
-              "Made the app feel physical",
-              "Some screens needed more than taps. I built a wheel for browsing categories that follows your thumb and clicks into place with a small vibration, and a grid of your closest friends you rearrange by dragging. I ran the animations apart from the app’s other work, so they stay smooth while the app is busy loading.",
-              "These screens feel fluid instead of fiddly.",
+              "Stopped busy chats from jumping",
+              "People would be reading and the conversation would jump, usually right at the good part. It wasn’t one bug. It happened when a new message arrived, when older messages loaded, when a reaction landed, even when the tab bar changed height. I treated each trigger as its own case, reproduced it and fixed it, instead of hiding the symptom behind one blanket workaround.",
+              "The chat stays where you left it.",
+            ],
+            [
+              "Fixed a stuck home screen at the root",
+              "The home screen sometimes got stuck, and the cause was the library holding the app’s state. It had been abandoned, so no fix was coming. Rather than patch around it, I moved the app to an actively supported alternative, including the data it keeps between launches.",
+              "The home screen stopped getting stuck, and nobody lost what they had saved.",
+            ],
+          ],
+        },
+        {
+          name: "Native iOS and Android",
+          items: [
+            [
+              "Made notifications open the right place",
+              "Two notification problems kept coming back: badge counts drifted from what was actually unread, and opening the app sometimes dropped people into a chat they hadn’t asked for. Both came from the same gap. The JavaScript side of the app can’t see what happens to a notification while the app is closed.\n\nSo I went native. I wrote the app’s native modules for iOS and Android, including an iOS extension that records each notification as it arrives and a module that remembers which notification actually opened the app.",
+              "Badges match what’s unread, and opening Sircles just opens Sircles.",
             ],
             [
               "Made shared links open the right screen",
@@ -224,17 +229,32 @@ window.PORTFOLIO = {
           ],
         },
         {
-          name: "Stability and native work",
+          name: "Upgrades and release engineering",
           items: [
             [
-              "Stopped busy chats from jumping",
-              "People would be reading and the conversation would jump, usually right at the good part. It wasn’t one bug. It happened when a new message arrived, when older messages loaded, when a reaction landed, even when the tab bar changed height. I treated each trigger as its own case, reproduced it and fixed it, instead of hiding the symptom behind one blanket workaround.",
-              "The chat stays where you left it.",
+              "Gave the app its own repository",
+              "The mobile app shared a repository with the backend, but the two shared no code. Every upgrade touched both, files were scattered, and the tooling slowed everyone down. Keeping them together cost us time and bought us nothing.\n\nI made that case to the team and led the split. I used the move to clean house: within days, the app ran on standard building blocks instead of our home-made versions, and iOS and Android builds ran automatically.",
+              "The team was shipping again within days, and releases got faster and less risky from then on.",
             ],
             [
-              "Made notifications open the right place",
-              "Two notification problems kept coming back: badge counts drifted from what was actually unread, and opening the app sometimes dropped people into a chat they hadn’t asked for. Both came from the same gap. The JavaScript side of the app can’t see what happens to a notification while the app is closed.\n\nSo I went native. I wrote the app’s native modules for iOS and Android, including an iOS extension that records each notification as it arrives and a module that remembers which notification actually opened the app.",
-              "Badges match what’s unread, and opening Sircles just opens Sircles.",
+              "Upgraded React Native without freezing releases",
+              "Big framework upgrades are where apps stall: feature work stops until the upgrade lands. I didn’t want that, so I broke the work into steps that could each ship on their own, and saved the riskiest change, React Native’s New Architecture, for last.\n\nWhen that step went out, a few things broke, like pasting text into the chat. Rather than patch it under pressure, I switched the new architecture off, fixed the problems properly, and turned it back on once it was solid.",
+              "Users kept getting updates the whole way through, and the app can now use the latest libraries.",
+            ],
+            [
+              "Shipped fixes without waiting on app review",
+              "App store review can hold back even a one-line fix. I set up a way to send updates straight to the installed app, run from a simple form: which environment, which app version, which platform.",
+              "Fixes reach testers and users as soon as they’re ready, not when the review queue clears.",
+            ],
+          ],
+        },
+        {
+          name: "Interaction and performance",
+          items: [
+            [
+              "Made the app feel physical",
+              "Some screens needed more than taps. I built a wheel for browsing categories that follows your thumb and clicks into place with a small vibration, and a grid of your closest friends you rearrange by dragging. I ran the animations apart from the app’s other work, so they stay smooth while the app is busy loading.",
+              "These screens feel fluid instead of fiddly.",
             ],
             [
               "Kept monitoring from slowing anyone down",
@@ -292,10 +312,10 @@ window.PORTFOLIO = {
       intro:
         "POP is Gemography’s people-ops platform. Employees request and track time off, see upcoming holidays and know who on their team is out. Managers see availability at a glance and approve requests. I was the lead React Native engineer on both apps: I owned the architecture, shipped the features and kept iOS and Android consistent.",
       tldr: [
-        "Led React Native on two apps, one for employees and one for managers, from a single codebase.",
-        "Let managers approve or decline leave right from the notification.",
-        "Made the apps fast and dependable, even on a weak connection.",
-        "Automated releases for both apps.",
+        "Multi-app architecture: two apps, for employees and managers, from one codebase and design system.",
+        "iOS app extensions: managers approve or decline leave right from the notification.",
+        "Offline-first data: screens stay fresh and dependable, even on a weak connection.",
+        "Release engineering: automated builds with separate testing and production setups.",
       ],
       facts: [
         ["Role", "Lead React Native Engineer"],
@@ -340,7 +360,7 @@ window.PORTFOLIO = {
           ],
         },
         {
-          name: "Product",
+          name: "Native and product",
           items: [
             [
               "Approve leave from the notification",
@@ -436,12 +456,12 @@ window.PORTFOLIO = {
       accent2: "#ce2230",
       light: true,
       intro:
-        "OpenChair is an on-demand barber marketplace. Customers think “I need a haircut now”. Barbers think “I have an empty chair now”. The app connects those two moments, with no calendars, no bidding and no directory to scroll. I own it end to end: the product rules, the design, the two apps and the backend.",
+        "OpenChair is an on-demand barber marketplace. Customers think “I need a haircut now”. Barbers think “I have an empty chair now”. The app connects those two moments, with no calendars, no bidding and no directory to scroll. I own it end to end, from the product rules and design to two apps and a backend, and I built it with AI agents working inside a process I designed.",
       tldr: [
-        "Designed and built two apps, one for customers and one for barbers, plus the backend behind them.",
-        "Matches a customer with a nearby barber who is free right now.",
-        "Built billing around how local barbers already pay.",
-        "Tested the way it’s used: on two phones at once.",
+        "Product and design: two apps, one for customers and one for barbers, designed screen by screen before any code.",
+        "Real-time matching: pairs a customer with a nearby barber who is free right now.",
+        "Agentic engineering: built end to end with AI agents, kept on track by automatic design and test checks.",
+        "End-to-end testing: the whole loop tested on two phones at once.",
       ],
       sections: [
         [
@@ -474,6 +494,11 @@ window.PORTFOLIO = {
           "Most marketplace bugs happen between two phones: the customer does something, and the barber’s screen has to react. Testing one app at a time misses that. So my end-to-end tests run a customer phone and a barber phone together, against the real backend, through the request, the answer, the confirmation, timeouts and recovery.",
           "The whole loop gets checked the way people actually use it.",
         ],
+        [
+          "Built with a team of AI agents",
+          "I built OpenChair end to end with AI coding agents, and treated them like a team that needs a good process, not a magic box. One lead agent plans each piece of work, splits it across branches and hands it out. Written skills cover the jobs that repeat: shipping a screen, taking in a new design revision, closing out a finished piece of work.\n\nAgents move fast, sometimes in the wrong direction, so the guardrails are automatic. Every pull request is checked against the approved design, every product screen has to map to a test, and the project notes stay short so agents read what’s true now instead of stale history. Agents run the two-phone tests themselves and bring back screenshots as proof.",
+          "Work moves at agent speed, and drift gets caught before it reaches the app.",
+        ],
       ],
       facts: [
         ["Role", "Product, design and engineering"],
@@ -493,6 +518,9 @@ window.PORTFOLIO = {
         "Reassure",
         "Sentry",
         "PostHog",
+        "Claude Code",
+        "Codex",
+        "Agent skills",
       ],
       video: {
         src: "assets/video/openchair.mp4",
@@ -526,12 +554,12 @@ window.PORTFOLIO = {
       accent: "#cdfb45",
       accent2: "#ff5a3c",
       intro:
-        "RAP Veto is a fan-voted chart for Moroccan rap. Fans push songs up a season leaderboard, and the top songs win a playlist slot and a share of a prize pool. It’s made for a young audience: phone first, instant, a little competitive, and built so every action is worth sharing. I built the product and the whole stack.",
+        "RAP Veto is a fan-voted chart for Moroccan rap. Fans push songs up a season leaderboard, and the top songs win a playlist slot and a share of a prize pool. It’s made for a young audience: phone first, instant, a little competitive, and built so every action is worth sharing. I built the product and the whole stack end to end with AI agents.",
       tldr: [
-        "Built the product and the whole stack, from sign-in to payments.",
-        "Anyone can vote instantly. Votes count once a phone number is verified.",
-        "Found and fixed a payment bug that could have charged fans for nothing.",
-        "Made sharing the main way the chart grows.",
+        "Full-stack product: sign-in, voting, payments and sharing, built end to end with AI agents.",
+        "Trust and safety: anyone can vote instantly, and votes count once a phone number is verified.",
+        "Payment reliability: found and fixed a bug that could have charged fans for nothing.",
+        "Growth loops: every vote becomes a shareable invite.",
       ],
       sections: [
         [
@@ -555,6 +583,11 @@ window.PORTFOLIO = {
           "Every share works as an invite, and referrals earn bonus votes.",
         ],
         [
+          "Built with AI agents from the brief up",
+          "I built RAP Veto end to end with AI coding agents. The part that matters most happens before any code: I wrote down the product rules, the design language and the sharing plan as documents the agents build from, and kept issues and architecture decisions in the repo where an agent can find them.\n\nThat way every agent starts from the same picture of the product, and the calls that shape it, like how votes count and how payments recover, stay mine.",
+          "Agents do the building, and the product still reads like one person decided it.",
+        ],
+        [
           "Made for its audience",
           "English and Arabic, with layouts that read right to left. A dark visual identity with one bright accent, built for phones first.",
         ],
@@ -574,6 +607,7 @@ window.PORTFOLIO = {
         "Edge OG images",
         "SMS OTP",
         "Payments",
+        "Claude Code",
       ],
       video: {
         src: "assets/video/veto.mp4",
@@ -608,10 +642,10 @@ window.PORTFOLIO = {
       intro:
         "Drop in your resume PDF and the job posting. ResumeByJob reads the roles, skills and results already on your page, treats the posting as the brief, and proposes a tailored one-page resume in the posting’s vocabulary, without inventing a single employer, skill or date.",
       tldr: [
-        "Tailors a resume to a job posting and exports a one-page PDF.",
-        "Never lets the AI invent experience you don’t have.",
-        "Needs no account: everything stays in your browser.",
-        "Keeps working when the AI provider is overloaded.",
+        "Trustworthy AI: the model never gets to invent experience you don’t have.",
+        "Privacy: no account, and everything stays in your browser.",
+        "Resilience: keeps working when the AI provider is overloaded.",
+        "Output: a tailored one-page PDF for each job.",
       ],
       sections: [
         [
@@ -685,10 +719,10 @@ window.PORTFOLIO = {
       intro:
         "Reelmaxx is a macOS app I built to make YouTube Shorts, TikToks and Reels from start to finish. Describe the video or pick a topic, and it writes the script, records the voiceover, times the captions, picks footage and music, and exports. Then it helps you research what works and publish. I’ve been building it for a few years and still use it.",
       tldr: [
-        "A macOS app that takes an idea all the way to a published short video.",
-        "Made it open quickly by loading only what the first screen needs.",
-        "Tracked down why scrolling went blank and made it smooth again.",
-        "Kept it fast as months of saved work piled up.",
+        "AI pipeline: takes an idea all the way to a published short video.",
+        "Startup performance: opens fast by loading only what the first screen needs.",
+        "Rendering performance: tracked down blank scrolling and made it smooth.",
+        "Storage architecture: stays fast as months of saved work pile up.",
       ],
       sections: [
         [
@@ -771,10 +805,10 @@ window.PORTFOLIO = {
       intro:
         "Gymo gives a neighborhood gym a proper digital front desk, split into two apps that share one codebase. Members get Gymo: plan their week, see how busy the gym will be and chat with the gym. Owners get Gymo Manager: run memberships, see how the month compares with the last one and reach members directly. I built both apps and the backend on my own between 2020 and 2023. Yes, by hand, back before AI tools could vibe-code an app in an afternoon.",
       tldr: [
-        "Built two apps, one for gym members and one for gym owners, plus the backend, on my own.",
-        "Showed members how busy the gym will be, using nothing but everyone’s workout plans.",
-        "Gave owners one place to run memberships, follow the month and reach members.",
-        "Published an open-source library along the way.",
+        "Multi-app architecture: member and owner apps plus a backend from one codebase, built on my own.",
+        "Product thinking: a crowd forecast built from workout plans, with no sensors.",
+        "Owner tools: memberships, monthly trends and direct messaging in one place.",
+        "Open source: published a caching library along the way.",
       ],
       apps: [
         {
@@ -945,10 +979,10 @@ window.PORTFOLIO = {
       intro:
         "VPN.Express sold encrypted, no-logs browsing on servers around the world. I joined as a software engineer and owned the Windows, iOS and Android apps, choosing the approach for each platform on its own terms. Most of the hard work was keeping people connected when their network wasn’t cooperating.",
       tldr: [
-        "Owned the Windows, iOS and Android apps at my first product team.",
-        "Kept the Windows app’s connection apart from its interface.",
-        "Built the secure tunnel on iOS before ready-made libraries existed.",
-        "Made the apps reconnect on their own when the network changed.",
+        "Native on three platforms: owned the Windows, iOS and Android apps at my first product team.",
+        "Background services: the Windows connection outlives its window.",
+        "Low-level networking: built the iOS tunnel before ready-made libraries existed.",
+        "Connection reliability: the apps reconnect on their own when the network changes.",
       ],
       sections: [
         [
@@ -976,7 +1010,7 @@ window.PORTFOLIO = {
         ["Platforms", "Windows · iOS · Android"],
         ["When", "Jul 2016 to Aug 2019"],
       ],
-      stack: ["C#", "WPF", "WCF", "Swift", "Java", "OpenVPN", "MVVM"],
+      stack: ["C#", "WPF", "WCF", "Swift", "NetworkExtension", "Java", "OpenVPN", "MVVM"],
       gallery: {
         type: "mixed",
         images: [
