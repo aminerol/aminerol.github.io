@@ -65,7 +65,14 @@
   tick(); setInterval(tick, 15000);
   setText('#year', String(new Date().getFullYear()));
 
-  function copyEmail() {
+  /* ---------------- Stats (umami: pageviews incl. #project/x are automatic) ---------------- */
+  function ev(name, data, tries) {
+    if (window.umami && umami.track) umami.track(name, data);
+    else if ((tries || 0) < 20) setTimeout(function () { ev(name, data, (tries || 0) + 1); }, 250);
+  }
+
+  function copyEmail(from) {
+    ev('contact', { via: 'copy-email', from: from || 'contact' });
     var EMAIL = 'atlasbytezz@gmail.com';
     var ok = function () { liveActivity('Email copied ✓', '<span class="island__dot"></span>'); haptic(8); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(EMAIL).then(ok, function () { location.href = 'mailto:' + EMAIL; });
@@ -85,6 +92,7 @@
   if (themeBtn) themeBtn.addEventListener('click', function (e) {
     var root = document.documentElement;
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    ev('theme', { to: next });
     var apply = function () { root.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (er) {} };
     setTimeout(function () { liveActivity(next === 'dark' ? 'Dark mode' : 'Light mode', '<span class="island__dot"></span>', 1400); }, 300);
     haptic(6);
@@ -154,7 +162,7 @@
     document.addEventListener('click', function (e) { if (island.classList.contains('is-open') && !island.contains(e.target)) setIslandOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && island.classList.contains('is-open')) { setIslandOpen(false); islandBtn.focus(); } });
     $$('[data-jump]', islandPanel).forEach(function (a) { a.addEventListener('click', function () { setIslandOpen(false); }); });
-    $('#islandEmail').addEventListener('click', function () { copyEmail(); setIslandOpen(false); });
+    $('#islandEmail').addEventListener('click', function () { copyEmail('island'); setIslandOpen(false); });
   }
 
   function movePill(link) {
@@ -1069,6 +1077,7 @@
     var tb = $('#tabbar'); if (tb) tb.classList.toggle('is-hidden', on);
   }
 
+  var readName = null; // case study waiting for a 'read to end' event
   function openSheet(type, key, fromEl, opts) {
     if (!sheet || animating) return;
     var d = type === 'xp' ? DATA.xp && DATA.xp[key] : DATA.projects && DATA.projects[key];
@@ -1082,6 +1091,7 @@
     haptic(10);
     if (!opts.noHistory && history.pushState) { history.pushState({ sheet: openKey }, '', '#' + openKey); pushed = true; }
     document.title = d.title + ' · Amine Bouhlali';
+    ev('case-study', { name: d.title }); readName = d.title;
     var lead = type === 'xp' ? '<img src="' + (d.apps ? d.apps[0].icon : d.icon) + '" alt="">' : (PROJECT_ICONS[key] || '');
     liveActivity('Opened ' + d.title, lead, 1800);
 
@@ -1206,6 +1216,7 @@
     // share
     $('#sheetShare').addEventListener('click', function () {
       var url = location.href.split('#')[0] + '#' + openKey, title = document.title;
+      ev('share', { name: title.split(' · ')[0] });
       if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
       else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }); }
     });
@@ -1243,6 +1254,10 @@
       scroller.addEventListener('touchmove', function (e) { move({ clientY: e.touches[0].clientY, cancelable: e.cancelable, preventDefault: function () { e.preventDefault(); } }); }, { passive: false });
       scroller.addEventListener('touchend', up); scroller.addEventListener('touchcancel', up);
     })();
+    // stats: case study scrolled to the end
+    scroller.addEventListener('scroll', function () {
+      if (readName && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight * 0.9) { ev('case-study-read', { name: readName }); readName = null; }
+    }, { passive: true });
     // deep link on load
     var m0 = location.hash.match(/^#(xp|project)\/([\w-]+)/);
     if (m0) setTimeout(function () { openSheet(m0[1], m0[2], $('[data-open-' + m0[1] + '="' + m0[2] + '"]'), { noHistory: true }); }, 400);
@@ -1257,12 +1272,13 @@
   /* ---------------- Contact ---------------- */
   var EMAIL = 'atlasbytezz@gmail.com';
   var copyBtn = $('#copyEmail');
-  if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+  if (copyBtn) copyBtn.addEventListener('click', function () { copyEmail('contact'); });
   var imForm = $('#imForm'), imInput = $('#imInput'), imList = $('#imList');
   if (imForm) imForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = imInput.value.trim(); if (!text) { imInput.focus(); return; }
     imInput.value = ''; haptic(6);
+    ev('contact', { via: 'message-form' });
     var b = document.createElement('div'); b.className = 'bubble bubble--out'; b.textContent = text; imList.appendChild(b);
     var note = document.createElement('div'); note.className = 'bubble bubble--note'; note.textContent = 'Delivered';
     imList.appendChild(note); imList.scrollTop = imList.scrollHeight;
@@ -1273,6 +1289,27 @@
         location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Hello from your portfolio') + '&body=' + encodeURIComponent(text);
       }, 700);
     }, 700);
+  });
+
+  /* ---------------- Stats: outbound links, scroll depth, lab demos ---------------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var u; try { u = new URL(a.href, location.href); } catch (er) { return; }
+    if (!/^https?:$/.test(u.protocol) || u.host === location.host) return;
+    var inSheet = sheet && sheet.contains(a);
+    ev('outbound', { url: u.host + u.pathname.replace(/\/$/, ''), from: inSheet ? document.title.split(' · ')[0] : ((a.closest('section[id]') || {}).id || 'page') });
+  }, true);
+
+  if ('IntersectionObserver' in window) {
+    var secIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { ev('section-view', { name: en.target.id }); secIO.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -50% 0px' });
+    ['work', 'lab', 'projects', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) secIO.observe(el); });
+  }
+
+  document.querySelectorAll('.lab-card').forEach(function (c) {
+    var h = c.querySelector('h3'); if (!h) return;
+    c.addEventListener('pointerdown', function () { ev('lab-play', { demo: h.textContent.trim() }); }, { once: true, capture: true });
   });
 
 })();
