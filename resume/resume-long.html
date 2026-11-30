@@ -49,8 +49,8 @@
     </div>
   </header>
 
-  <p class="summary">Senior software engineer with ten years shipping products on mobile, web and desktop. For the last six years I've worked in React Native: keeping a 4.7-star social app easy to change while it kept shipping, and leading two HR apps built from one codebase. Before that, I owned VPN clients for Windows, iOS and Android.</p>
-  <p class="summary">I care about how a product feels in your hand and how easy the code is for the next person to change.</p>
+  <p class="summary">Senior software engineer with ten years shipping products on mobile, web and desktop. For the last six years I've worked in React Native: keeping a 4.7-star social app shipping through major upgrades, and leading two HR apps built from one codebase. Before that, I owned VPN clients for Windows, iOS and Android.</p>
+  <p class="summary">I care about how a product feels in your hand, and about shipping it without breaking what people already use.</p>
 
   <h2>Experience</h2>
 
@@ -61,11 +61,11 @@
     </div>
     <p class="ctx">A location-based social app built around your closest friends, with real-time chat, check-ins, badges and streaks. Rated 4.7 on the App Store. I worked across the whole mobile app, from build pipelines and native modules to the screens people open every day.</p>
 
-    <h4>Making the app easier to change</h4>
+    <h4>Keeping releases moving</h4>
     <ul>
       <li>Made the case for moving the mobile app out of a repository it shared with the backend, led the split, and had automated iOS and Android builds running within days.</li>
       <li>Upgraded React Native to the New Architecture in stages so releases never paused. When the first rollout broke a few things, I switched it off, fixed them properly, and turned it back on once it was solid.</li>
-      <li>Replaced an unmaintained state library with a maintained one while the move was still a manageable size, so new features stopped landing on a dead end.</li>
+      <li>Fixed a home screen that kept getting stuck by replacing the abandoned state library behind it, carrying over the data the app keeps between launches.</li>
       <li>Set up over-the-air updates, so fixes reach testers and users as soon as they're ready instead of waiting on app store review.</li>
     </ul>
 
@@ -96,7 +96,7 @@
     <h4>Architecture</h4>
     <ul>
       <li>Set up one shared codebase for both apps instead of building them twice, so a fix in shared code reached both apps in the next release.</li>
-      <li>Built a design system from scratch, so the two apps looked like one product and new screens came together from parts that already worked.</li>
+      <li>Built a design system from scratch, so the two apps looked like one product and new screens shipped faster and looked right the first time.</li>
       <li>Moved server data from Redux to React Query, ending stale-screen bugs at the root instead of fixing them one screen at a time.</li>
       <li>Made leave data work offline, and fixed an out-of-memory crash in how the app wrote to storage.</li>
     </ul>
@@ -119,7 +119,7 @@
     <p class="ctx">A fast, simple VPN for private browsing, with apps for Windows, iOS and Android. My first product team.</p>
     <ul>
       <li>Owned the Windows, iOS and Android apps and chose the architecture for each platform on its own terms.</li>
-      <li>Built the Windows client with the connection running in its own background service, so the interface and the tunnel could change without breaking each other.</li>
+      <li>Built the Windows client with the connection running in its own background service, so closing or restarting the window never dropped the connection.</li>
       <li>Implemented the VPN protocol on iOS at a low level when no mature libraries existed, rather than waiting or switching protocols.</li>
       <li>Shipped the Android app on a tight deadline by adapting a solid open-source base instead of writing a VPN from zero.</li>
       <li>Owned automatic reconnection across all three apps, because a VPN that drops silently is worse than none.</li>

@@ -141,7 +141,7 @@ window.PORTFOLIO = {
       tagline:
         "A location-based social app built around your closest friends, with real-time chat, check-ins and badges.",
       intro:
-        "Sircles is a social app built around your closest friends: check-ins, recommendations from people you trust, badges, streaks and real-time chat. It’s rated 4.7★ on the App Store. I spent over four years on the mobile app, and much of my work was keeping a growing app easy to change without slowing down what users saw.",
+        "Sircles is a social app built around your closest friends: check-ins, recommendations from people you trust, badges, streaks and real-time chat. It’s rated 4.7★ on the App Store. I spent over four years on the mobile app, and much of my work was keeping a growing app shipping through big upgrades without users feeling them.",
       tldr: [
         "Gave the app its own home and an automated release pipeline, then brought React Native up to date without pausing releases.",
         "Built the topic-based group chat, the gesture-driven screens and the links that open the right place.",
@@ -174,22 +174,22 @@ window.PORTFOLIO = {
       ],
       groups: [
         {
-          name: "Making the app easier to change",
+          name: "Keeping releases moving",
           items: [
             [
               "Gave the app its own repository",
               "The mobile app shared a repository with the backend, but the two shared no code. Every upgrade touched both, files were scattered, and the tooling slowed everyone down. Keeping them together cost us time and bought us nothing.\n\nI made that case to the team and led the split. I used the move to clean house: within days, the app ran on standard building blocks instead of our home-made versions, and iOS and Android builds ran automatically.",
-              "The team was shipping again within days, and every upgrade after that became a smaller, safer job.",
+              "The team was shipping again within days, and releases got faster and less risky from then on.",
             ],
             [
               "Upgraded React Native without freezing releases",
               "Big framework upgrades are where apps stall: feature work stops until the upgrade lands. I didn’t want that, so I broke the work into steps that could each ship on their own, and saved the riskiest change, React Native’s New Architecture, for last.\n\nWhen that step went out, a few things broke, like pasting text into the chat. Rather than patch it under pressure, I switched the new architecture off, fixed the problems properly, and turned it back on once it was solid.",
-              "Users kept getting updates the whole way through, and the app now sits on a foundation that current libraries support.",
+              "Users kept getting updates the whole way through, and the app can now use the latest libraries.",
             ],
             [
-              "Replaced a dying library before it hurt us",
-              "The library holding the app’s state was no longer maintained, and it had already caused a bug that left the home screen stuck. Every feature built on top of it would make leaving harder later. So while the move was still a manageable size, I moved the app to a maintained alternative, including the data it keeps between launches.",
-              "We stopped building on a dead end.",
+              "Fixed a stuck home screen at the root",
+              "The home screen sometimes got stuck, and the cause was the library holding the app’s state. It had been abandoned, so no fix was coming. Rather than patch around it, I moved the app to an actively supported alternative, including the data it keeps between launches.",
+              "The home screen stopped getting stuck, and nobody lost what they had saved.",
             ],
             [
               "Shipped fixes without waiting on app review",
@@ -325,7 +325,7 @@ window.PORTFOLIO = {
             [
               "A design system both apps could build on",
               "With two apps, consistency couldn’t depend on everyone remembering the rules. I built a shared library of themed components from scratch, so the right spacing, colors and type came with every piece.",
-              "The two apps looked like one product, and new screens came together from parts that already worked.",
+              "The two apps looked like one product, and new screens shipped faster and looked right the first time.",
             ],
             [
               "Rethought how the app handles data",
@@ -952,9 +952,9 @@ window.PORTFOLIO = {
       ],
       sections: [
         [
-          "Windows: interface and connection kept apart",
+          "Windows: a connection that outlives the window",
           "I built the Windows app with the connection running in its own background service, separate from the window you see, with the two talking to each other.",
-          "Each side could be changed and debugged without breaking the other.",
+          "Closing or restarting the app window never dropped the connection.",
         ],
         [
           "iOS: building what didn’t exist yet",
