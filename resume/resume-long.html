@@ -70,6 +70,12 @@
       <li><b>Location privacy and store compliance:</b> staged “while using” before “always”, removed Android’s foreground-location service, and tied location reporting to onboarding and app state.</li>
     </ul>
 
+    <h4>Animation and delight</h4>
+    <ul>
+      <li><b>App size and load performance:</b> moved ~190 Lottie animations to dotLottie, cutting them from 53.7MB to 14MB and the iOS JS bundle from 71.8MB to 30.9MB; fixed Android loading upstream in <a href="https://github.com/jshttp/mime-db/pull/351">mime-db</a>.</li>
+      <li><b>Interactive animation:</b> game-like full-screen moments that respond to swipes and to taps on chosen layers, a capability Lottie lacked, without dropping frames.</li>
+    </ul>
+
     <h4>Real-time and state</h4>
     <ul>
       <li><b>Real-time features:</b> group chat on GraphQL subscriptions with topics, reactions, typing indicators and optimistic sends, plus unread counts and app badges kept in sync live.</li>
@@ -95,7 +101,7 @@
     <ul>
       <li><b>Engagement and viral loops:</b> check-ins, badges, streaks, levels, leaderboards, group QR invites and sharing to Snapchat, Instagram and WhatsApp.</li>
     </ul>
-    <p class="stack"><b>Stack:</b> React Native, New Architecture, Expo, EAS Build and Update, TypeScript, GraphQL, Apollo, Mapbox, Reanimated, Gesture Handler, FlashList, Jotai, Firebase, Swift, Kotlin, Sentry, GitHub Actions</p>
+    <p class="stack"><b>Stack:</b> React Native, New Architecture, Expo, EAS Build and Update, TypeScript, GraphQL, Apollo, Mapbox, Reanimated, Gesture Handler, Lottie, dotLottie, FlashList, Jotai, Firebase, Swift, Kotlin, Sentry, GitHub Actions</p>
   </section>
 
   <section class="item">
@@ -151,9 +157,9 @@
     <p class="ctx">An on-demand barber marketplace: two apps and a backend I own end to end, from product rules and design to release.</p>
     <ul>
       <li><b>Real-time marketplace logic:</b> matches a customer with a nearby barber who is free right now, with a short confirmation window so nobody waits on a barber who just sat someone down.</li>
-      <li><b>Agentic engineering:</b> a lead agent plans each package and splits it across branches, written skills handle repeat jobs like shipping a screen or taking in a design revision, and agents bring back screenshots as proof.</li>
+      <li><b>Agentic engineering:</b> a lead agent plans each package and splits it across branches, written skills handle repeat jobs like shipping a screen or a design revision, and agents bring back screenshots as proof.</li>
       <li><b>Guardrails for AI-built code:</b> CI checks every pull request against the approved design, requires every screen to map to a test, and keeps project notes short so agents work from current truth.</li>
-      <li><b>Multi-device end-to-end testing:</b> tests drive a customer phone and a barber phone together against the real backend.</li>
+      <li><b>Multi-device end-to-end testing:</b> tests drive a customer and a barber phone together against the real backend.</li>
     </ul>
     <p class="stack"><b>Stack:</b> React Native, Expo, TypeScript, Supabase, Reanimated, Maestro, Sentry, Claude Code, Codex</p>
   </section>
@@ -179,7 +185,7 @@
       <h3>Gymo <a href="https://github.com/aminerol/gymo">github.com/aminerol/gymo</a></h3>
       <span class="when">Mobile · Open source</span>
     </div>
-    <p class="ctx">A digital front desk for a neighborhood gym: two apps and a backend I built on my own between 2020 and 2023.</p>
+    <p class="ctx">A digital front desk for a neighborhood gym: two apps and a backend I built alone from 2020 to 2023.</p>
     <ul>
       <li><b>Product thinking with existing data:</b> a crowd forecast built by adding up members’ workout plans, with no extra hardware.</li>
       <li><b>Open source:</b> published <a href="https://github.com/aminerol/react-query-firestore">react-query-firestore</a>, a caching library with 103 stars.</li>
@@ -208,7 +214,7 @@
     <p class="ctx">An AI studio for macOS that takes an idea to a published short video: script, voiceover, captions, footage, music and render.</p>
     <ul>
       <li><b>Startup and rendering performance:</b> measured a slow launch and deferred heavy modules so the window opens right away, and removed hidden animations that made scrolling go blank.</li>
-      <li><b>Storage architecture:</b> restructured saves to touch only what changed, so the app no longer slows down with use.</li>
+      <li><b>Storage architecture:</b> saves touch only what changed, so the app no longer slows down with use.</li>
     </ul>
     <p class="stack"><b>Stack:</b> Electron, React, TypeScript, tRPC, FFmpeg, Remotion, OpenAI, Gemini</p>
   </section>

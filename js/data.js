@@ -141,10 +141,11 @@ window.PORTFOLIO = {
       tagline:
         "A location-based social app built around your closest friends, with a map of places they trust, real-time chat, check-ins and badges.",
       intro:
-        "Sircles is a location-based social app built around your closest friends: places they trust, check-ins, real-time chat, badges and streaks. It’s rated 4.7★ on the App Store. In four years as a senior React Native engineer I built its maps, chat and native modules, and kept a growing app shipping through big upgrades without users feeling them.",
+        "Sircles is a location-based social app built around your closest friends: places they trust, check-ins, real-time chat, badges and streaks. It’s rated 4.7★ on the App Store. In four years as a senior React Native engineer I built its maps, chat, native modules and the playful full-screen animations behind its big moments, and kept a growing app shipping through big upgrades without users feeling them.",
       tldr: [
         "Maps and location: built the live friends map and place discovery, and made location fast and privacy-friendly.",
         "Real-time chat: topic-based group chat that feels instant and stays put while you read.",
+        "Animation and delight: moved every animation to dotLottie, cutting the iOS bundle from 71.8MB to 30.9MB, and built game-like full-screen animations that react to touch and stay smooth.",
         "Native modules: Swift and Kotlin code so notifications, badges and shared links land in the right place.",
         "Release engineering: moved to the New Architecture without pausing releases, and shipped fixes without waiting on app review.",
       ],
@@ -165,6 +166,8 @@ window.PORTFOLIO = {
         "Mapbox",
         "Reanimated",
         "Gesture Handler",
+        "Lottie",
+        "dotLottie",
         "Jotai",
         "FlashList",
         "Sentry",
@@ -185,6 +188,26 @@ window.PORTFOLIO = {
               "Made location fast and respectful",
               "The map and the discovery feed felt sluggish, and the cause was the app waiting on a precise GPS fix it didn’t need, and tracking position the whole time the map was open. I switched to a quick, rough position, which is plenty for finding places nearby, and stopped the constant tracking.\n\nI also reworked how the app asks for location. It asks for “while using the app” first, only asks for more later, skips the question when it isn’t needed, and stops reporting location until onboarding is done. Place profiles show a lightweight map snapshot with one-tap directions instead of a full live map.",
               "The map opens fast, the feed stopped stuttering, and people stay in control of their location.",
+            ],
+          ],
+        },
+        {
+          name: "Animation and delight",
+          items: [
+            [
+              "Moved every animation to dotLottie, cutting the app bundle by more than half",
+              "Nearly two hundred animations, 53.7MB of them, were bundled into the app’s code as raw data. They made up most of a 71.8MB iOS bundle, slowing every launch and every screen that needed one. The newer version of the animation library supported dotLottie, a compressed format built for exactly this, so I moved the whole app to it.\n\nThat wasn’t a version bump. It meant rewriting how the app loads, sizes and plays animations, and converting every file with a script that reported what each one gained. Then, on Android, the new files refused to load during development. I traced it past the animation library to the dev server labeling the files as the wrong type, reported it upstream, and fixed it at the source in the open-source package that tells servers what each file is.",
+              "Animations went from 53.7MB to 14MB, and the iOS bundle from 71.8MB to 30.9MB, so the app launches lighter and animations start sooner.",
+            ],
+            [
+              "Made the big moments feel like a game",
+              "Sircles rewards people for sharing the places they love, and a reward that only shows a number feels like a receipt. So the moments that matter got real animation: badges, level-ups, a first favorite, a new group, many of them filling the whole screen.\n\nI wanted people to play with these screens, not just watch them. Swipe and the scene moves to its next beat; tap a part of it and that part answers before taking you where you asked. The animation library could only play an animation, not tell you which part of it was touched, and its maintainers saw that as out of scope. So I built it: chosen layers of an animation respond to touch wherever they’re drawn, on any screen size. I also taught it, on iOS and Android, to open on a chosen moment, so a scene starts on the right beat instead of flashing its first frame.",
+              "Rewards feel earned, and people play with screens that used to just play at them.",
+            ],
+            [
+              "Kept full-screen animation smooth",
+              "A full-screen animation competes with everything else the app is doing for the same frames, and a stutter turns delight into a glitch. So I treated smoothness as part of the design, not a cleanup task.\n\nI tracked down screens re-rendering mid-animation and restarting it halfway through, kept animations out of long scrolling lists, and timed each one to the moment it belongs to: an overlay waits until the image it frames is on screen, the keyboard gets out of the way first, and a button that used to wait for its animation now shows up right away.",
+              "The animations stay fluid even while the app is busy, and the app feels quicker because nothing makes you wait for a flourish.",
             ],
           ],
         },
